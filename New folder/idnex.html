@@ -1,0 +1,957 @@
+aura.html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أورا لايف | Aura Life - الأناقة المطلقة</title>
+    
+    <!-- استيراد الخطوط -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- استيراد أيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ================= إعدادات المتغيرات والألوان ================= */
+        :root {
+            --bg-primary: #F9F8F6;
+            --bg-secondary: #FFFFFF;
+            --accent-color: #1A1A1A;
+            --text-main: #2C2C2C;
+            --text-muted: #666666;
+            --soft-gray: #E5E5E5;
+            --transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            --shadow-soft: 0 15px 40px rgba(0, 0, 0, 0.06);
+            --shadow-modal: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Cairo', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            line-height: 1.7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* خلفية كلمة AURA */
+        body::before {
+            content: 'AURA';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 22vw;
+            font-weight: 900;
+            color: rgba(0, 0, 0, 0.015);
+            z-index: -1;
+            pointer-events: none;
+            font-family: var(--font-heading);
+            white-space: nowrap;
+            letter-spacing: 15px;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; object-fit: cover; }
+        button { font-family: var(--font-body); cursor: pointer; border: none; outline: none; }
+
+        /* ================= الهيدر ================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(249, 248, 246, 0.9);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            transition: var(--transition);
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            letter-spacing: -1px;
+        }
+
+        nav ul { display: flex; gap: 50px; }
+        nav a { font-size: 0.95rem; font-weight: 600; color: var(--text-main); position: relative; padding-bottom: 5px;}
+        nav a::after {
+            content: ''; position: absolute; width: 0; height: 1px; bottom: 0; right: 0;
+            background-color: var(--accent-color); transition: var(--transition);
+        }
+        nav a:hover::after { width: 100%; }
+
+        .header-icons { display: flex; gap: 25px; font-size: 1.2rem; cursor: pointer; align-items: center; }
+        .cart-icon-wrapper { position: relative; transition: transform 0.2s; }
+        .cart-icon-wrapper:hover { transform: scale(1.1); }
+
+        .cart-count {
+            position: absolute; top: -6px; left: -8px; background-color: var(--accent-color);
+            color: #fff; font-size: 0.65rem; width: 18px; height: 18px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center; border: 2px solid #fff;
+        }
+
+        .mobile-menu-btn { display: none; font-size: 1.5rem; cursor: pointer; }
+
+        /* ================= قسم البطل ================= */
+        .hero {
+            height: 100vh;
+            width: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 1;
+            transform: translateX(-50%) translateY(-50%);
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 0 20px;
+            max-width: 800px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 5rem;
+            line-height: 1;
+            margin-bottom: 20px;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.8s forwards;
+        }
+
+        .hero-price-tag {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 40px;
+            display: inline-block;
+            border: 1px solid rgba(255,255,255,0.5);
+            padding: 10px 30px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.1s forwards;
+        }
+
+        .btn-hero {
+            display: inline-block;
+            padding: 18px 50px;
+            background-color: #fff;
+            color: var(--accent-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            opacity: 0;
+            animation: fadeInUp 1s ease 1.4s forwards;
+        }
+
+        .btn-hero:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= شبكة المنتجات ================= */
+        .collection { padding: 120px 5%; background-color: #fff; position: relative; z-index: 5; }
+        .section-header { text-align: center; margin-bottom: 90px; }
+        .section-title { font-family: var(--font-heading); font-size: 3rem; margin-bottom: 15px; color: var(--accent-color); }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: var(--bg-primary);
+            overflow: hidden;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(40px);
+            cursor: pointer;
+        }
+
+        .product-card.visible { opacity: 1; transform: translateY(0); }
+        .product-card:hover { transform: translateY(-15px); box-shadow: var(--shadow-soft); }
+
+        .card-image { 
+            height: 420px; 
+            overflow: hidden; 
+            position: relative; 
+            background-color: #f0f0f0;
+            cursor: zoom-in;
+        }
+        
+        .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+        .product-card:hover .card-image img { transform: scale(1.05); }
+
+        .add-to-cart-btn {
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; padding: 18px;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--accent-color);
+            text-align: center;
+            font-weight: 700;
+            transform: translateY(100%);
+            transition: var(--transition);
+            font-size: 1rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .product-card:hover .add-to-cart-btn { transform: translateY(0); }
+
+        .card-info { padding: 25px; text-align: center; background: #fff; }
+        .product-price { color: var(--text-muted); font-family: var(--font-heading); font-size: 1.3rem; font-weight: 700; margin-top: 5px; display: block;}
+
+        /* ================= مودال معاينة المنتج مع المقاسات ================= */
+        .product-modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(5px);
+            z-index: 3000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            flex-direction: column;
+        }
+
+        .product-modal.active { display: flex; opacity: 1; }
+
+        .modal-content-product {
+            background: transparent;
+            width: 90%; max-width: 900px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-content-product img {
+            width: 100%;
+            max-height: 60vh;
+            object-fit: contain;
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            background-color: #fff;
+        }
+
+        .modal-product-details {
+            margin-top: 30px;
+            text-align: center;
+            color: #fff;
+            width: 100%;
+            max-width: 600px;
+        }
+
+        .modal-product-details h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .modal-product-details .product-desc {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+
+        .modal-product-details p.price {
+            font-size: 1.5rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .close-modal-product {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            color: #fff;
+            font-size: 2rem;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+        }
+
+        /* خيارات المقاسات */
+        .size-selector {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .size-btn {
+            width: 45px;
+            height: 45px;
+            border: 1px solid #555;
+            background: transparent;
+            color: #fff;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+        }
+
+        .size-btn:hover, .size-btn.active {
+            background: #fff;
+            color: #000;
+            border-color: #fff;
+        }
+
+        .btn-add-modal {
+            width: 100%;
+            padding: 15px;
+            background-color: #fff;
+            color: #000;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .btn-add-modal:hover {
+            background-color: var(--accent-color);
+            color: #fff;
+        }
+
+        /* ================= مودال السلة ================= */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active { display: flex; opacity: 1; }
+
+        .modal-content {
+            background: #fff;
+            width: 90%; max-width: 500px;
+            border-radius: 2px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow-modal);
+            position: relative;
+            transform: translateY(30px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+
+        .close-modal {
+            position: absolute; top: 20px; left: 20px;
+            font-size: 1.5rem; cursor: pointer; color: var(--text-muted);
+            transition: 0.2s;
+        }
+        .close-modal:hover { color: var(--accent-color); }
+
+        .cart-items-summary {
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--soft-gray);
+            padding-bottom: 25px;
+        }
+
+        .cart-item {
+            display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 0.9rem;
+        }
+
+        .total-price {
+            font-weight: 700; font-size: 1.3rem; text-align: left; margin-top: 15px; display: block; font-family: var(--font-heading);
+        }
+
+        .checkout-form h3 {
+            font-family: var(--font-heading);
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-label { display: block; margin-bottom: 8px; font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+        
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid var(--soft-gray);
+            background-color: #fafafa;
+            border-radius: 4px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none; border-color: var(--accent-color); background-color: #fff;
+        }
+
+        .form-textarea { resize: vertical; min-height: 100px; }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 18px;
+            background-color: var(--accent-color);
+            color: #fff;
+            border: none;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+
+        .btn-checkout:hover { background-color: #333; }
+
+        /* ================= الفوتر ================= */
+        footer {
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 80px 5% 40px;
+            position: relative; z-index: 2;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 50px;
+        }
+
+        .footer-col h3 { font-family: var(--font-heading); margin-bottom: 25px; font-size: 1.4rem; letter-spacing: 1px; }
+        .footer-col p, .footer-col a { color: #ccc; margin-bottom: 15px; display: block; font-size: 0.95rem; }
+        
+        .copyright { text-align: center; padding-top: 30px; color: #666; font-size: 0.85rem; letter-spacing: 1px; }
+
+        /* ================= Toast ================= */
+        .toast {
+            position: fixed; bottom: 40px; left: 40px;
+            background-color: var(--accent-color); color: #fff;
+            padding: 20px 30px; border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex; align-items: center; gap: 15px;
+            transform: translateY(100px); opacity: 0;
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            z-index: 4000;
+            border-right: 5px solid #fff;
+        }
+        .toast.show { transform: translateY(0); opacity: 1; }
+
+        @media (max-width: 768px) {
+            nav { display: none; }
+            .mobile-menu-btn { display: block; }
+            .modal-content-product img { max-height: 50vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الهيدر -->
+    <header id="header">
+        <div class="logo">AURA.</div>
+        <nav>
+            <ul>
+                <li><a href="#hero">الرئيسية</a></li>
+                <li><a href="#collection">المجموعة</a></li>
+                <li><a href="#" onclick="openCartModal()">طلب وتوصيل</a></li>
+            </ul>
+        </nav>
+        <div class="header-icons">
+            <div class="mobile-menu-btn"><i class="fas fa-bars"></i></div>
+            <div class="cart-icon-wrapper" onclick="openCartModal()">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main>
+        <section class="hero" id="hero">
+            <video class="hero-video" autoplay muted loop playsinline>
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-model-posing-with-a-black-leather-jacket-42357-large.mp4" type="video/mp4">
+            </video>
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <span class="hero-subtitle">تشكيلة 2025 الحصرية</span>
+                <h1 class="hero-title">الأناقة بمعناها الحقيقي</h1>
+                <div class="hero-price-tag">500 ج.م فقط</div>
+                <button class="btn-hero" onclick="scrollToCollection()">اكتشف المجموعة</button>
+            </div>
+        </section>
+
+        <!-- قسم المنتجات -->
+        <section class="collection" id="collection">
+            <div class="section-header">
+                <h2 class="section-title">كل القطع 500 ج.م</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">اضغط على الصورة لاختيار المقاس والتفاصيل.</p>
+            </div>
+
+            <div class="grid">
+                <!-- 1. AURA Minimal -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/ef46e612-cf4b-49ef-a228-52d6e95c13ae.jpg?auth_key=1868600934-a4c2fd3c780b4b28a3300897d0ba6bd8-0-5dbfb768ccf57298543c5b735ad3b7eb', 'هودي أورا مينيمال', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/ef46e612-cf4b-49ef-a228-52d6e95c13ae.jpg?auth_key=1868600934-a4c2fd3c780b4b28a3300897d0ba6bd8-0-5dbfb768ccf57298543c5b735ad3b7eb" alt="AURA Minimal">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي أورا مينيمال')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي "أورا" مينيمال</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 2. Crow -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/61ec16cf-901b-425a-9eaa-db203774dbda.jpg?auth_key=1868600934-51b7c1a3f4e14fcf8e69dbe580786f14-0-8ca447acb16c84bd6b487b9d3a30f127', 'هودي الغراب الفني', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/61ec16cf-901b-425a-9eaa-db203774dbda.jpg?auth_key=1868600934-51b7c1a3f4e14fcf8e69dbe580786f14-0-8ca447acb16c84bd6b487b9d3a30f127" alt="Crow Ink">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي الغراب الفني')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي الغراب الفني</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 3. Spikes -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/eb780e89-9cab-4993-8889-f3a6d641a78e.jpg?auth_key=1868600934-2e753f2331ed4e28a372cc5e5a260330-0-863a0722362545e107d1a3450425a4a7', 'هودي العظام الحاد', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/eb780e89-9cab-4993-8889-f3a6d641a78e.jpg?auth_key=1868600934-2e753f2331ed4e28a372cc5e5a260330-0-863a0722362545e107d1a3450425a4a7" alt="Spikes">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي العظام الحاد')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي العظام الحاد</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 4. Dragon Skull -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/2a2dee99-3a08-413a-aadd-57c1c0de32b9.jpg?auth_key=1868600934-dd276aead86847dfab509096e667e560-0-5de36666c908e3b1dfbf361710abed1c', 'هودي هيكل التنين', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/2a2dee99-3a08-413a-aadd-57c1c0de32b9.jpg?auth_key=1868600934-dd276aead86847dfab509096e667e560-0-5de36666c908e3b1dfbf361710abed1c" alt="Dragon Skull">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي هيكل التنين')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي هيكل التنين</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 5. Back Birds -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/918e5937-1976-4df0-940a-36e4b545c949.png?auth_key=1868600934-bbc022929b3e4189b2accacd16e45435-0-ad2dd8a061bde3d1aaaad2d6cfd1c196', 'هودي الطيور المائية', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/918e5937-1976-4df0-940a-36e4b545c949.png?auth_key=1868600934-bbc022929b3e4189b2accacd16e45435-0-ad2dd8a061bde3d1aaaad2d6cfd1c196" alt="Ink Birds">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي الطيور المائية')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي الطيور المائية</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 6. Front White Birds -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/27754b14-7167-4199-b333-14c22a66dc66.jpg?auth_key=1868600934-8f3f3be37d6f44b4872693ddb1352c6-0-dc06ed1f32f9b6666d3e4041e1f51242', 'هودي الطيور الأبيض', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/27754b14-7167-4199-b333-14c22a66dc66.jpg?auth_key=1868600934-8f3f3be37d6f44b4872693ddb1352c6-0-dc06ed1f32f9b6666d3e4041e1f51242" alt="White Birds">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي الطيور الأبيض')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي الطيور الأبيض</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 7. Hunter x Hunter -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/39a07a4f-210f-4497-b866-c7de411b6282.png?auth_key=1868600934-bf9b240ede0b45a0acc2798d5afdcae7-0-d5f4b2a3b1bfa0f65ef5957968e55b8b', 'هودي أنيمي هانتر', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/39a07a4f-210f-4497-b866-c7de411b6282.png?auth_key=1868600934-bf9b240ede0b45a0acc2798d5afdcae7-0-d5f4b2a3b1bfa0f65ef5957968e55b8b" alt="Hunter">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي أنيمي هانتر')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي "هانتر" المحدود</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 8. Eren Yeager -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/b9b60af9-08fe-4ce8-8503-f1dd7e146ccf.png?auth_key=1868600934-d5b558bb56194f45a36d8c925d03be57-0-77b695b231cabc030776375fc66e3dc3', 'هودي إيرين الحرية', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/b9b60af9-08fe-4ce8-8503-f1dd7e146ccf.png?auth_key=1868600934-d5b558bb56194f45a36d8c925d03be57-0-77b695b231cabc030776375fc66e3dc3" alt="Eren Yeager">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي إيرين الحرية')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي إيرين "الحرية"</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 9. Eren Alt -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/be13a7d9-4511-43e2-aeb7-e66aaee14c43.png?auth_key=1868600934-07bc13fbbce04c1aa1c350819d8842fb-0-41b987debb0937e98371f4833ef55a36', 'هودي تاتاكاي', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/be13a7d9-4511-43e2-aeb7-e66aaee14c43.png?auth_key=1868600934-07bc13fbbce04c1aa1c350819d8842fb-0-41b987debb0937e98371f4833ef55a36" alt="Eren Alt">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي تاتاكاي')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي "تاتاكاي"</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 10. Ronaldo -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('https://z-cdn-media.chatglm.cn/files/7d40f36a-7d55-4b7e-b34f-ef371cc059b2.png?auth_key=1868600934-f8c8eaf82c0d434a921cdebab8f2b7ef-0-107f6beb24bd4a1d018d3ecfad1bdbcc', 'هودي الفاتح كريستيانو', '500 ج.م')">
+                        <img src="https://z-cdn-media.chatglm.cn/files/7d40f36a-7d55-4b7e-b34f-ef371cc059b2.png?auth_key=1868600934-f8c8eaf82c0d434a921cdebab8f2b7ef-0-107f6beb24bd4a1d018d3ecfad1bdbcc" alt="Cristiano">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('هودي الفاتح كريستيانو')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">هودي "الفاتح" كريستيانو</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+                <!-- 11. New Design -->
+                <div class="product-card">
+                    <div class="card-image" onclick="openProduct('file:///C:/Users/Admin/Downloads/Picsart_25-11-11_00-52-14-164.png', 'طراز جديد حصري', '500 ج.م')">
+                        <img src="file:///C:/Users/Admin/Downloads/Picsart_25-11-11_00-52-14-164.png" alt="New Design">
+                        <button class="add-to-cart-btn" onclick="event.stopPropagation(); addToCartQuick('طراز جديد حصري')">أضف للسلة</button>
+                    </div>
+                    <div class="card-info">
+                        <h3 style="font-size: 1.1rem;">طراز جديد حصري</h3>
+                        <span class="product-price">500 ج.م</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- مودال معاينة المنتج (المقاسات) -->
+    <div class="product-modal" id="productModal">
+        <div class="modal-content-product">
+            <button class="close-modal-product" onclick="closeProductModal()">&times;</button>
+            <img id="modalProductImg" src="" alt="">
+            <div class="modal-product-details">
+                <h2 id="modalProductTitle">اسم المنتج</h2>
+                <p class="product-desc">مقاس واسع (Oversize) يناسب الجميع</p>
+                <p class="price" id="modalProductPrice">السعر</p>
+                
+                <!-- اختيار المقاس -->
+                <div class="size-selector">
+                    <button class="size-btn" onclick="selectSize(this, 'S')">S</button>
+                    <button class="size-btn" onclick="selectSize(this, 'M')">M</button>
+                    <button class="size-btn" onclick="selectSize(this, 'L')">L</button>
+                    <button class="size-btn active" onclick="selectSize(this, 'XL')">XL</button>
+                    <button class="size-btn" onclick="selectSize(this, 'XXL')">XXL</button>
+                </div>
+
+                <button class="btn-add-modal" onclick="addToCartFromModal()">إضافة للسلة</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- مودال السلة -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCartModal()">&times;</span>
+            <div class="cart-items-summary">
+                <h3 style="font-family: var(--font-heading); margin-bottom: 20px; font-size: 1.5rem;">سلة المشتريات</h3>
+                <div id="cartItemsContainer">
+                    <p style="color: #999; text-align: center;">السلة فارغة حالياً.</p>
+                </div>
+                <span class="total-price" id="totalPriceDisplay">الإجمالي: 0 ج.م</span>
+            </div>
+            <div class="checkout-form" id="checkoutSection" style="display:none;">
+                <h3>بيانات الشحن</h3>
+                <form id="addressForm" onsubmit="submitOrder(event)">
+                    <div class="form-group">
+                        <label class="form-label">الاسم بالكامل</label>
+                        <input type="text" class="form-input" name="name" placeholder="اكتب اسمك هنا" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">رقم الهاتف</label>
+                        <input type="tel" class="form-input" name="phone" placeholder="01xxxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">العنوان بالتفصيل</label>
+                        <textarea class="form-textarea" name="address" placeholder="المحافظة، المنطقة، اسم الشارع، رقم العمارة..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-checkout">إتمام الطلب</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>AURA.</h3>
+                <p>الأناقة ليست مجرد ما ترتديه، بل من تكون.</p>
+            </div>
+            <div class="footer-col">
+                <h3>تواصل معنا</h3>
+                <p><i class="fas fa-envelope" style="margin-left: 10px;"></i> jlalzym6@gmail.com</p>
+                <p><i class="fas fa-phone" style="margin-left: 10px;"></i> 01276298495</p>
+            </div>
+            <div class="footer-col">
+                <h3>الخدمة</h3>
+                <a href="#">سياسة الاسترجاع</a>
+                <a href="#">الشحن والتوصيل</a>
+                <a href="#">الأسئلة الشائعة</a>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Aura Life. جميع الحقوق محفوظة.
+        </div>
+    </footer>
+
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toast-message">تمت الإضافة بنجاح</span>
+    </div>
+
+    <script>
+        let cart = [];
+        const fixedPrice = 500;
+        let currentModalProduct = {};
+        let currentSelectedSize = 'XL'; // الافتراضي هو XL (أوفر سايز شائع)
+        
+        // --- دوال المودال والمقاسات ---
+        function openProduct(imgUrl, title, price) {
+            currentModalProduct = { name: title, price: fixedPrice };
+            document.getElementById('modalProductImg').src = imgUrl;
+            document.getElementById('modalProductTitle').innerText = title;
+            document.getElementById('modalProductPrice').innerText = price;
+            // إعادة تعيين المقاس الافتراضي عند فتح المودال
+            resetSizeSelection(); 
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.remove('active');
+        }
+
+        function selectSize(btn, size) {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentSelectedSize = size;
+        }
+
+        function resetSizeSelection() {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            // افتراضياً نختار XL ونجعله نشطاً
+            const buttons = document.querySelectorAll('.size-btn');
+            buttons.forEach(btn => {
+                if(btn.innerText === 'XL') btn.classList.add('active');
+            });
+            currentSelectedSize = 'XL';
+        }
+
+        // --- إضافة من داخل المودال ---
+        function addToCartFromModal() {
+            addToCart(currentModalProduct.name, currentSelectedSize);
+            closeProductModal();
+        }
+
+        // --- إضافة سريعة من الكارت (بدون اختيار مقاس) ---
+        function addToCartQuick(productName) {
+            addToCart(productName, 'XL (افتراضي)');
+        }
+
+        function addToCart(productName, size) {
+            cart.push({ name: productName, price: fixedPrice, size: size });
+            document.getElementById('cart-count').textContent = cart.length;
+            
+            const cartCountEl = document.getElementById('cart-count');
+            cartCountEl.style.transform = 'scale(1.4)';
+            setTimeout(() => cartCountEl.style.transform = 'scale(1)', 200);
+
+            showToast(`تمت إضافة "${productName}" (${size}) للسلة`);
+        }
+
+        document.getElementById('productModal').addEventListener('click', function(e) {
+            if (e.target === this) closeProductModal();
+        });
+
+        // --- السلة ---
+        function openCartModal() {
+            document.getElementById('cartModal').classList.add('active');
+            renderCart();
+        }
+
+        function closeCartModal() {
+            document.getElementById('cartModal').classList.remove('active');
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            const totalDisplay = document.getElementById('totalPriceDisplay');
+            const checkoutSection = document.getElementById('checkoutSection');
+            
+            container.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color: #999; text-align: center;">السلة فارغة حالياً.</p>';
+                totalDisplay.textContent = 'الإجمالي: 0 ج.م';
+                checkoutSection.style.display = 'none';
+                return;
+            }
+
+            checkoutSection.style.display = 'block';
+
+            cart.forEach((item) => {
+                total += item.price;
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <span>${item.name} <span style="color: #888; font-size: 0.8rem;">(${item.size})</span></span>
+                    <span style="font-weight: 600;">${item.price} ج.م</span>
+                `;
+                container.appendChild(div);
+            });
+
+            totalDisplay.textContent = `الإجمالي: ${total} ج.م`;
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.querySelector('input[name="name"]').value;
+            const phone = form.querySelector('input[name="phone"]').value;
+            const address = form.querySelector('textarea[name="address"]').value;
+
+            let cartItemsText = "";
+            cart.forEach(item => {
+                cartItemsText += `${item.name} (${item.size}) - ${item.price} ج.م\n`;
+            });
+            const totalPrice = cart.length * fixedPrice;
+
+            const btn = form.querySelector('.btn-checkout');
+            const originalText = btn.textContent;
+            btn.textContent = "جاري الإرسال...";
+            btn.disabled = true;
+
+            var formData = new FormData();
+            formData.append("name", name);
+            formData.append("phone", phone);
+            formData.append("address", address);
+            formData.append("message", cartItemsText);
+            formData.append("total", totalPrice + " ج.م");
+            formData.append("_subject", "طلب جديد من موقع AURA");
+
+            fetch("https://formsubmit.co/jlalzym6@gmail.com", {
+                method: "POST",
+                body: formData
+            })
+            .then(response => {
+                if (response.ok) {
+                    showToast('تم إرسال طلبك بنجاح! سيصلك التأكيد.');
+                    cart = [];
+                    document.getElementById('cart-count').textContent = 0;
+                    closeCartModal();
+                    form.reset();
+                } else {
+                    alert('حدث خطأ أثناء الإرسال.');
+                }
+            })
+            .catch(error => console.error('Error!', error.message))
+            .finally(() => {
+                btn.textContent = originalText;
+                btn.disabled = false;
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function scrollToCollection() {
+            document.getElementById('collection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) entry.target.classList.add('visible');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.product-card').forEach(card => observer.observe(card));
+        });
+    </script>
+</body>
+</html>
